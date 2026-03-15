@@ -1,7 +1,3 @@
-//package org.example;
-//public class Stage4{}
-
-
 package machine;
 
 import java.util.Scanner;
@@ -56,9 +52,11 @@ public class CoffeeMachine {
         CoffeeMachine.sum = sum;
     }
 
+
     public static void main(String[] args) throws InterruptedException {
         stage6();
     }
+
 
     public static void stage6() throws InterruptedException {
         do {
@@ -69,7 +67,6 @@ public class CoffeeMachine {
                 case "buy":
                     if (counter >= 10) {
                         System.out.println("I need cleaning!");
-                        //System.out.println("Write action (buy, fill, take, remaining, clean, exit):");
                         break;
                     }
                     buy(SCANNER);
@@ -96,6 +93,7 @@ public class CoffeeMachine {
         } while (true);
     }
 
+
     public static void printInfo() {
         System.out.println("The coffee machine has:");
         System.out.println(getWater() + " ml of water");
@@ -104,6 +102,7 @@ public class CoffeeMachine {
         System.out.println(getCups() + " disposable cups");
         System.out.println("$" + getSum() + " of money");
     }
+
 
     public static void buy(Scanner SCANNER) {
         System.out.println("What do you want to buy? 1 - espresso, 2 - latte," +
@@ -145,10 +144,12 @@ public class CoffeeMachine {
 
     }
 
+
     public static void sellCoffee(int cost) {
         setSum(getSum() + cost);
         counter++;
     }
+
 
     public static void changeResources(Coffee coffee) {
         sellCoffee(coffee.cost);
@@ -157,6 +158,7 @@ public class CoffeeMachine {
         setCups(getCups() - 1);
         setMilk(getMilk() - coffee.milk);
     }
+
 
     public static void fill(Scanner SCANNER) {
         System.out.println("How much water you want to add into the coffee machine?");
@@ -171,6 +173,7 @@ public class CoffeeMachine {
         System.out.println("How many disposable cups you want to add into the coffee machine?");
         setCups(getCups() + SCANNER.nextInt());
     }
+
 
     public static void take() {
         System.out.println("I gave you $" + getSum());
@@ -213,12 +216,14 @@ class Coffee {
 class Latte extends Coffee {
 
     Latte(int cost, int water, int coffee, int milk) {
+
         super(7, 350, 20, 75);
     }
 }
 
 class Cappuccino extends Coffee {
     public Cappuccino(int cost, int water, int coffee, int milk) {
+
         super(6, 200, 12, 100);
     }
 }

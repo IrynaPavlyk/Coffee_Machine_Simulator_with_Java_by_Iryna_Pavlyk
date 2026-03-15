@@ -53,12 +53,12 @@ public class CoffeeMachine {
     }
 
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args)  {
         stage6();
     }
 
 
-    public static void stage6() throws InterruptedException {
+    public static void stage6()  {
         do {
             System.out.println("Write action (buy, fill, take, remaining, clean, exit):");
             String action = SCANNER.next();

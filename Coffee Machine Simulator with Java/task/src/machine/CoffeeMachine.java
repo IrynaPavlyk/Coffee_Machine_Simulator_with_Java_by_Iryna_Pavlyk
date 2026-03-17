@@ -5,80 +5,81 @@ import java.util.Scanner;
 
 public class CoffeeMachine {
     private static final Scanner SCANNER = new Scanner(System.in);
-    public static int sum = 550;
-    public static int water = 400;
-    public static int coffee_beans = 120;
-    public static int milk = 540;
-    public static int cups = 9;
-    public static int counter = 0;
+    private int sum = 550;
+    private int water = 400;
+    private int coffee_beans = 120;
+    private int milk = 540;
+    private int cups = 9;
+    private static int counter = 0;
 
-    public static int getWater() {
-        return water;
+    public int getWater() {
+        return this.water;
     }
 
-    public static void setWater(int water) {
-        CoffeeMachine.water = water;
+    public void setWater(int water) {
+        this.water = water;
     }
 
-    public static int getCoffee_beans() {
-        return coffee_beans;
+    public int getCoffee_beans() {
+        return this.coffee_beans;
     }
 
-    public static void setCoffee_beans(int coffee_beans) {
-        CoffeeMachine.coffee_beans = coffee_beans;
+    public void setCoffee_beans(int coffee_beans) {
+        this.coffee_beans = coffee_beans;
     }
 
-    public static int getMilk() {
-        return milk;
+    public int getMilk() {
+        return this.milk;
     }
 
-    public static void setMilk(int milk) {
-        CoffeeMachine.milk = milk;
+    public void setMilk(int milk) {
+        this.milk = milk;
     }
 
-    public static int getCups() {
-        return cups;
+    public int getCups() {
+        return this.cups;
     }
 
-    public static void setCups(int cups) {
-        CoffeeMachine.cups = cups;
+    public void setCups(int cups) {
+        this.cups = cups;
     }
 
-    public static int getSum() {
-        return sum;
+    public int getSum() {
+        return this.sum;
     }
 
-    public static void setSum(int sum) {
-        CoffeeMachine.sum = sum;
+    public void setSum(int sum) {
+        this.sum = sum;
+    }
+
+    public static int getCounter() {
+        return counter;
     }
 
 
-    public static void main(String[] args)  {
-        stage6();
-    }
+    public static void main(String[] args) {
+        CoffeeMachine machine = new CoffeeMachine();
 
-
-    public static void stage6()  {
         do {
             System.out.println("Write action (buy, fill, take, remaining, clean, exit):");
             String action = SCANNER.next();
 
             switch (action) {
                 case "buy":
-                    if (counter >= 10) {
+                    if (getCounter() >= 10) {
                         System.out.println("I need cleaning!");
                         break;
                     }
-                    buy(SCANNER);
+                    machine.buy(SCANNER);
                     break;
                 case "fill":
-                    fill(SCANNER);
+                    machine.fill(SCANNER);
                     break;
                 case "take":
-                    take();
+                    machine.take();
                     break;
                 case "remaining":
-                    printInfo();
+                    machine.printInfo();
                     break;
                 case "clean":
                     counter = 0;
@@ -94,7 +95,7 @@ public class CoffeeMachine {
     }
 
 
-    public static void printInfo() {
+    public void printInfo() {
         System.out.println("The coffee machine has:");
         System.out.println(getWater() + " ml of water");
         System.out.println(getMilk() + " ml of milk");
@@ -104,7 +105,7 @@ public class CoffeeMachine {
     }
 
 
-    public static void buy(Scanner SCANNER) {
+    public void buy(Scanner SCANNER) {
         System.out.println("What do you want to buy? 1 - espresso, 2 - latte," +
                 " 3 - cappuccino, back - to main menu:");
         String coffeeType = SCANNER.next();
@@ -112,26 +113,23 @@ public class CoffeeMachine {
 
         switch (coffeeType) {
             case "1": {
-                Espresso espresso = new Espresso(
-                        4, 250, 16, 0);
-                if (calculateIfWeCanPrepareCoffee(espresso)) {
+                Espresso espresso = new Espresso();
+                if (checkIfWeCanPrepareCoffee(espresso)) {
                     changeResources(espresso);
                 }
                 break;
             }
             case "2": {
-                Latte latte = new Latte(
-                        7, 350, 20, 75);
-                if (calculateIfWeCanPrepareCoffee(latte)) {
+                Latte latte = new Latte();
+                if (checkIfWeCanPrepareCoffee(latte)) {
                     changeResources(latte);
                 }
                 break;
             }
             case "3": {
-                Cappuccino cappuccino = new Cappuccino(
-                        6, 200, 12, 100);
-                if (calculateIfWeCanPrepareCoffee(cappuccino)) {
-                    changeResources(cappuccino);
+                Cappuccino cappuccino = new Cappuccino();
+                if (checkIfWeCanPrepareCoffee(cappuccino)) {
+                    this.changeResources(cappuccino);
                 }
                 break;
             }
@@ -145,13 +143,13 @@ public class CoffeeMachine {
     }
 
 
-    public static void sellCoffee(int cost) {
+    public void sellCoffee(int cost) {
         setSum(getSum() + cost);
         counter++;
     }
 
 
-    public static void changeResources(Coffee coffee) {
+    public void changeResources(Coffee coffee) {
         sellCoffee(coffee.cost);
         setWater(getWater() - coffee.water);
         setCoffee_beans(getCoffee_beans() - coffee.coffee);
@@ -160,7 +158,7 @@ public class CoffeeMachine {
     }
 
 
-    public static void fill(Scanner SCANNER) {
+    public void fill(Scanner SCANNER) {
         System.out.println("How much water you want to add into the coffee machine?");
         setWater(getWater() + SCANNER.nextInt());
 
@@ -175,14 +173,13 @@ public class CoffeeMachine {
     }
 
 
-    public static void take() {
+    public void take() {
         System.out.println("I gave you $" + getSum());
         setSum(0);
     }
 
 
-    public static boolean calculateIfWeCanPrepareCoffee(Coffee coffee) {
-        boolean state = false;
+    public boolean checkIfWeCanPrepareCoffee(Coffee coffee) {
         if (getWater() < coffee.water) {
             System.out.println("Sorry, not enough water!");
         } else if (getMilk() < coffee.milk) {
@@ -193,13 +190,13 @@ public class CoffeeMachine {
             System.out.println("Sorry, not enough disposable cups!");
         } else {
             System.out.println("I have enough resources, making you a coffee!");
-            state = true;
+            return true;
         }
-        return state;
+        return false;
     }
 }
 
-class Coffee {
+abstract class Coffee {
     public int water;
     public int coffee;
     public int milk;
@@ -215,21 +212,19 @@ class Coffee {
 
 class Latte extends Coffee {
 
-    Latte(int cost, int water, int coffee, int milk) {
-
+    public Latte() {
         super(7, 350, 20, 75);
     }
 }
 
 class Cappuccino extends Coffee {
-    public Cappuccino(int cost, int water, int coffee, int milk) {
-
+    public Cappuccino() {
         super(6, 200, 12, 100);
     }
 }
 
 class Espresso extends Coffee {
-    public Espresso(int cost, int water, int coffee, int milk) {
+    public Espresso() {
         super(4, 250, 16, 0);
     }
 }

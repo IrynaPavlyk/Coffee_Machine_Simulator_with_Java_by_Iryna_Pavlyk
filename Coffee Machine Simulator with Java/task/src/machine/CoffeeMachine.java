@@ -214,16 +214,13 @@ class Coffee {
 }
 
 class Latte extends Coffee {
-
-    Latte(int cost, int water, int coffee, int milk) {
-
+    public Latte(int cost, int water, int coffee, int milk) {
         super(7, 350, 20, 75);
     }
 }
 
 class Cappuccino extends Coffee {
     public Cappuccino(int cost, int water, int coffee, int milk) {
-
         super(6, 200, 12, 100);
     }
 }

@@ -129,7 +129,7 @@ public class CoffeeMachine {
             case "3": {
                 Cappuccino cappuccino = new Cappuccino();
                 if (checkIfWeCanPrepareCoffee(cappuccino)) {
-                    this.changeResources(cappuccino);
+                    changeResources(cappuccino);
                 }
                 break;
             }

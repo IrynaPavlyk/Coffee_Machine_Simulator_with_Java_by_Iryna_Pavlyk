@@ -10,7 +10,7 @@ public class CoffeeMachine {
     private int coffee_beans = 120;
     private int milk = 540;
     private int cups = 9;
-    private static int counter = 0;
+    private int counter = 0;
 
     public int getWater() {
         return this.water;
@@ -52,10 +52,13 @@ public class CoffeeMachine {
         this.sum = sum;
     }
 
-    public static int getCounter() {
-        return counter;
+    public int getCounter() {
+        return this.counter;
     }
 
+    public void setCounter(int counter) {
+        this.counter = counter;
+    }
 
     public static void main(String[] args) {
         CoffeeMachine machine = new CoffeeMachine();
@@ -66,7 +69,7 @@ public class CoffeeMachine {
 
             switch (action) {
                 case "buy":
-                    if (getCounter() >= 10) {
+                    if (machine.getCounter() >= 10) {
                         System.out.println("I need cleaning!");
                         break;
                     }
@@ -82,7 +85,7 @@ public class CoffeeMachine {
                     machine.printInfo();
                     break;
                 case "clean":
-                    counter = 0;
+                    machine.setCounter(0);
                     System.out.println("I have been cleaned!");
                     break;
                 case "exit":
@@ -145,7 +148,7 @@ public class CoffeeMachine {
 
     public void sellCoffee(int cost) {
         setSum(getSum() + cost);
-        counter++;
+        this.setCounter(this.getCounter() + 1);
     }
 
 

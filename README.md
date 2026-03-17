@@ -1,4 +1,4 @@
-This is the *Coffee Machine Simulator with Java* project I made myself (Iryna Pavlyk).
+This is the *Coffee Machine Simulator with Java* project I made by myself (Iryna Pavlyk) on https://hyperskill.org/ web resource.
 
 
 <div>
@@ -12,5 +12,5 @@ Hope, you will enjoy reading this code the same, as I do!
 Here's the link to the project: https://hyperskill.org/projects/33
 
 Check out my profile: https://hyperskill.org/profile/628771948
-<!-- I haven't finished the studies on the platform yet,
-but I have done the project -->
+<!-- Please be awere that I haven't finished the studies on the platform yet, I am on progress,
+but still I have done the project! -->
